@@ -1,0 +1,16 @@
+version: '3'
+services:
+  # Qdrant: Kho chứa Vector (cho ngữ nghĩa)
+  qdrant:
+    image: qdrant/qdrant
+    ports:
+      - "6333:6333"
+
+  # Neo4j: Kho chứa Graph (cho mối quan hệ)
+  neo4j:
+    image: neo4j:latest
+    ports:
+      - "7474:7474" # Cổng giao diện web
+      - "7687:7687" # Cổng kết nối code
+    environment:
+      NEO4J_AUTH: neo4j/password123 # Tên đăng nhập/Mật khẩu
